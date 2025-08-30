@@ -1,0 +1,122 @@
+.icon {
+  width: 10vw; /* Dynamic width based on viewport */
+  max-width: 70px; /* Set a maximum size */
+  min-width: 30px; /* Set a minimum size */
+  opacity: 0.15;
+  position: fixed;
+  top: 10px; /* Starting position at the top of the viewport */
+  z-index: 1;
+  animation: fall 30s linear infinite; /* Continuous downward motion */
+}
+.iconsMain {
+  width: 20px;
+  opacity: 0.2;
+  position: fixed;
+  top: -40px; /* Starting position at the top of the viewport */
+  z-index: 1;
+
+  animation: fall 40s linear infinite; /* Custom easing function */
+}
+.batch1M {
+  animation-delay: 0s;
+}
+.batch2M {
+  animation-delay: 8s;
+}
+.batch3M {
+  animation-delay: 16s;
+}
+.batch4M {
+  animation-delay: 24s;
+}
+.batch5M {
+  animation-delay: 32s;
+}
+
+.batch1 {
+  animation-delay: 0s;
+}
+.batch2 {
+  animation-delay: 10s;
+}
+.batch3 {
+  animation-delay: 20s;
+}
+
+#pencil {
+  right: 1%;
+}
+
+#globe {
+  right: 16%;
+}
+
+#hat {
+  right: 36%;
+}
+
+#book {
+  right: 76%;
+}
+
+#calcu {
+  right: 50%;
+}
+#ruler {
+  left: 50px;
+}
+
+#sci {
+  left: 10%;
+}
+#star {
+  left: 40%;
+}
+#mag {
+  left: 70%;
+}
+#bag {
+  left: 90%;
+}
+@keyframes fallReverse {
+  0% {
+    transform: translateY(100vh); /* Start from the bottom */
+  }
+  15% {
+    transform: translateY(80vh); /* Move upwards with slight sway */
+  }
+  30% {
+    transform: translateY(60vh); /* Continue upwards with opposite sway */
+  }
+  45% {
+    transform: translateY(40vh); /* Continue upwards with slight sway */
+  }
+  60% {
+    transform: translateY(20vh); /* Closer to the top */
+  }
+  100% {
+    transform: translateY(0); /* End at the top */
+  }
+}
+/* Keyframes for the falling animation with enhanced sway */
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg); /* Start position */
+  }
+  15% {
+    transform: translateY(20vh) rotate(15deg); /* Sway to the right */
+  }
+  30% {
+    transform: translateY(40vh) rotate(-15deg); /* Sway to the left */
+  }
+  45% {
+    transform: translateY(60vh) rotate(15deg); /* Sway to the right */
+  }
+  60% {
+    transform: translateY(80vh) rotate(-15deg); /* Sway to the left */
+  }
+
+  100% {
+    transform: translateY(150vh) rotate(0deg); /* Move down to the bottom */
+  }
+}

@@ -1,0 +1,204 @@
+* {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  color: black;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.header {
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+  border: none;
+  border-bottom-style: solid;
+  background-color: #d1c6b8;
+  border-color: rgb(214, 206, 191);
+  box-shadow: 5px 5px 15px rgb(165, 159, 148);
+  z-index: 10;
+  height: 85px;
+  width: 100%;
+  position: fixed;
+}
+.header p {
+  font-size: 17px;
+}
+
+.header-left,
+.header-middle,
+.header-right {
+  flex: 1;
+}
+/* Left div header */
+.header-left {
+  display: flex;
+  padding-left: 7px;
+  align-items: center;
+  justify-content: start;
+}
+
+.menu-container {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  border-radius: 50%;
+  width: 70px;
+  justify-content: center;
+  transition: background-color 0.19s;
+}
+.menu-container:hover {
+  background-color: rgb(188, 181, 169);
+}
+.menu-container:active {
+  background-color: rgb(220, 212, 198);
+}
+
+.menu-img {
+  width: 40px;
+  cursor: pointer;
+}
+/* MIDDLE div header*/
+.header-middle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Right div header */
+.header-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.profile-container {
+  /*Profile container right with name */
+  display: grid;
+  grid-template-columns: 55px 1fr;
+}
+
+.profile-img {
+  /*Profile img*/
+  width: 45px;
+  margin-top: 15px;
+}
+
+.time-container {
+  padding-left: 20px;
+}
+
+/*Middle div header*/
+
+/*Drop down menu*/
+.menu-container-active {
+  white-space: nowrap;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 100px 100px;
+  padding: 5px;
+  column-gap: 20px;
+}
+
+.home-container,
+.about-container,
+.team-container {
+  cursor: pointer;
+  align-self: center;
+  border-radius: 10px;
+}
+.drop-container-hide p,
+.drop-container p {
+  margin: 0;
+  margin-left: 5px;
+  font-size: 13px;
+  color: #4a4a4a;
+}
+
+.team-container p {
+  margin-left: -2px;
+}
+.menu-container-active p {
+  font-size: 25px;
+  margin-left: -20px;
+}
+.menu-container-active:hover {
+  text-decoration: underline;
+}
+
+.head-icon {
+  width: 30px;
+  margin-left: 10px;
+}
+.team {
+  transform: translateX(-6px);
+  width: 40px;
+  margin-left: 12px;
+}
+
+.drop-container div:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+.drop-container {
+  width: 60px;
+  height: 100%; /* removed extra % */
+  background-color: #d1c6b8;
+  border-color: rgb(214, 206, 191);
+  box-shadow: 0px 5px 15px rgb(165, 159, 148);
+  padding: 10px;
+  animation-duration: 0.4s;
+  animation-name: hide;
+  overflow: hidden;
+  white-space: nowrap;
+  display: grid;
+  grid-template-rows: 90px 90px 90px 90px;
+  padding-top: 20px;
+  position: fixed;
+  margin-top: 80px;
+}
+
+.drop-container-hide {
+  width: 60px;
+  height: 100%;
+  background-color: #d1c6b8;
+  border-color: rgb(214, 206, 191);
+  box-shadow: 0px 5px 15px rgb(165, 159, 148);
+  padding: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  display: grid;
+  padding-top: 20px;
+  grid-template-rows: 90px 90px 90px 90px;
+  position: fixed;
+  margin-top: 80px;
+}
+
+.drop-container.visible {
+  animation-name: show;
+  width: 250px; /* final width after animation */
+}
+
+@keyframes show {
+  from {
+    width: 60px;
+  } /* starting width */
+  to {
+    width: 250px;
+  } /* final width */
+}
+
+@keyframes hide {
+  from {
+    width: 250px;
+  } /* starting width */
+  to {
+    width: 60px;
+  } /* final width */
+}

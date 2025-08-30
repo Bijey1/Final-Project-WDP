@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Quiz</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+        * {
+            font-family: "Nunito", sans-serif;
+        }
+
+        body {
+            background-image: url(mathbg.jpg);
+            background-attachment: fixed;
+            margin: 0;
+            padding: 0;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            
+        }
+
+
+        .start_up {
+            background: radial-gradient(ellipse at bottom, #ffffffdc 0%, #686868 100%);
+            border-radius: 6px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: solid 3px rgb(0, 0, 0);
+            text-shadow: 0 0 3px #ffffff, 0 0 5px #000000;
+        }
+
+        .secondpage {
+            background: radial-gradient(ellipse at bottom, #ffffffdc 0%, #686868 100%);
+            border-radius: 6px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: solid 3px rgb(0, 0, 0);
+            text-shadow: 0 0 3px #ffffff, 0 0 5px #000000;
+        }
+
+        .quiz_res_con {
+            text-align: center;
+        }
+
+        .sco_opt {
+
+            text-align: center;
+        }
+
+        .quiz_page {
+            background: radial-gradient(ellipse at bottom, #ffffffdc 0%, #686868 100%);
+            border-radius: 6px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: solid 3px rgb(0, 0, 0);
+            width: 300px;
+            text-shadow: 0 0 3px #ffffff, 0 0 5px #000000;
+        }
+
+        .quiz_page label {
+            color: black;
+            font-size: 2em;
+            font-weight: bolder;
+
+        }
+
+        .quiz-options label {
+            color: black;
+            font-size: 1em;
+        }
+
+        h1,
+        h2 {
+            font-weight: bolder;
+            color: rgb(0, 0, 0);
+        }
+
+        .quiz-options {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .option_1,
+        .option_2 {
+            text-align: left;
+        }
+
+        .quiz_page #submit,
+        .quiz_page #next {
+            text-align: center;
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            position: relative;
+        }
+
+        #timer {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.85);
+            color: #E0E8F9;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 20px;
+        }
+
+        button {
+            background-color: #292929;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 10px 0;
+            transition: background-color 0.3s ease;
+            text-shadow: 0 0 3px #000000, 0 0 5px #ffffff;
+        }
+
+        button.choice {
+            width: 100px;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: #000000;
+        }
+
+        input#answer {
+
+            display: block;
+            width: calc(100% - 20px);
+            padding: 10px;
+            font-size: 1rem;
+            margin: 10px auto;
+            border: none;
+            border-radius: 6px;
+        }
+
+        .resultclass label {
+            border-radius: 12px;
+            background-color: rgba(0, 0, 0, 0.85);
+        }
+
+        .result {
+            margin: 10px auto 0;
+            font-weight: bold;
+            width: 300px;
+            height: auto;
+            padding: 10px;
+            text-shadow: 0 0 3px #30ff6e, 0 0 5px #0b2b05;
+            color: rgb(65, 255, 27);
+            text-align: center;
+            position: relative;
+
+        }
+
+        .result.error {
+            text-shadow: 0 0 3px #525252, 0 0 5px #000000;
+            color: rgb(255, 0, 0);
+        }
+
+        .choice.selected {
+            background-color: #ff5f20;
+            color: white;
+
+        }
+
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .endOptions button:hover {
+            background-color: #000000;
+
+        }
+
+        .scoreSpace {
+            background-color: rgba(0, 0, 0, 0.85);
+            padding: 10px;
+            border-radius: 12px;
+            text-shadow: 0 0 3px #ffffff, 0 0 5px #000000;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="timer" style="display: none;">Time Left: <span id="timeLeft">30</span> seconds</div>
+
+    <div class="frame">
+        <div class="start_up">
+            <h1>Welcome to Math Quiz</h1>
+            <button onclick="showselectionpage()">Start Quiz</button>
+        </div>
+    </div>
+
+    <div id="difficultySelection" class="secondpage" style="display: none;">
+        <h1>Select Difficulty</h1>
+        <button onclick="setDifficulty('easy'); startQuiz();">Easy</button>
+        <button onclick="setDifficulty('normal'); startQuiz();">Normal</button>
+        <button onclick="setDifficulty('hard'); startQuiz();">Hard</button>
+        <button onclick="startInfiniteMode()">Infinite Mode</button>
+        <h2>Options</h2>
+        <div class="quiz-options">
+
+            <div class="option_1">
+                <label><input type="radio" name="timerOption" id="timerOption"> Quiz with Timer</label><br>
+                <label><input type="radio" name="timerOption" id="noTimerOption" checked> Quiz without Timer</label><br>
+            </div>
+            <div class="option_2">
+                <label><input type="radio" name="quizType" id="multipleChoice"> Multiple Choice</label><br>
+                <label><input type="radio" name="quizType" id="identification" checked> Identification</label>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="quiz_res_con">
+        <div class="quiz_page" style="display: none;">
+            <label id="label" style="display: none;"></label>
+
+            <div id="multipleChoiceOptions" style="display: none;">
+                <button onclick="selectChoice(this)" class="choice">A</button>
+                <button onclick="selectChoice(this)" class="choice">B</button>
+                <button onclick="selectChoice(this)" class="choice">C</button>
+                <button onclick="selectChoice(this)" class="choice">D</button>
+            </div>
+            <input type="number" id="answer" placeholder="Enter your answer" style="display: none;">
+            <br>
+            <button onclick="submitAnswer()" id="submit">Submit</button>
+            <button onclick="nextQuestion()" id="next" style="display: none;">Next Question</button>
+        </div>
+
+        <div class="resultclass"><label type="text" class="result" id="result" style="display: none;"></label></label>
+        </div>
+    </div>
+
+    <div class="sco_opt">
+        <div class="scoreSpace" id="scoreArea" style="display: none;"></div>
+        <div class="endOptions" id="endOption" style="display: none;">
+            <button onclick="retake()">Retake Quiz</button>
+            <button onclick="changeDifficulty()">Change Difficulty</button>
+            <button onclick="returnMenu()">Return to Main Menu</button>
+        </div>
+    </div>
+
+
+
+
+    <script>
+        let num1, num2, num3, num4, operator1, operator2, operator3, ans;
+        let difficulty = "hard";
+        let timerEnabled = false;
+        let quizType = "identification";
+        let timerInterval;
+        let timeLeft;
+        let currentQuestion = 0;
+        let score = 0;
+        const totalQuestions = 10;
+        let selectedChoice = null;
+        let infiniteMode = false;
+        let infiniteModeCount = 0;
+        let answerSubmitted = false;
+
+
+        function showselectionpage() {
+            document.querySelector('.start_up').style.display = 'none';
+            document.getElementById('difficultySelection').style.display = 'block';
+        }
+
+        function setDifficulty(level) {
+            difficulty = level;
+            infiniteMode = false;
+        }
+
+        function startQuiz() {
+            timerEnabled = document.getElementById('timerOption').checked;
+            quizType = document.getElementById('multipleChoice').checked ? 'multipleChoice' : 'identification';
+
+            document.getElementById('difficultySelection').style.display = 'none';
+            document.querySelector('.quiz_page').style.display = 'block';
+
+            if (timerEnabled === true) {
+                document.getElementById('timer').style.display = 'block';
+                startTimer();
+            }
+            nextQuestion();
+        }
+
+        function startTimer() {
+            if (infiniteMode === true) {
+                timeLeft = 120;
+            }
+            else if (difficulty === "easy" && timerEnabled === true) {
+                timeLeft = 10;
+            }
+            else if (difficulty === "normal" && timerEnabled === true) {
+                timeLeft = 20;
+            }
+            else if (difficulty === "hard" && timerEnabled === true) {
+                timeLeft = 30;
+            }
+            document.getElementById('timeLeft').innerText = timeLeft;
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timeLeft').innerText = timeLeft;
+
+                if (timeLeft <= 0) {
+                    if (infiniteMode === true) {
+                        endQuiz();
+                    }
+                    else {
+                        clearInterval(timerInterval);
+                        alert("Time's up! Moving to the next question.");
+                        nextQuestion();
+                    }
+                }
+
+            }, 1000);
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            startTimer();
+        }
+
+        function random_num() {
+            const ranges = { easy: 10, normal: 20, hard: 30 };
+            return Math.floor(Math.random() * ranges[difficulty]) + 1;
+        }
+
+        function random_op() {
+            const operators = ["+", "-", "*", "/"];
+            if (difficulty === "easy") {
+                return operators[Math.floor(Math.random() * 2)];
+            }
+            else if (difficulty === "normal") {
+                return operators[Math.floor(Math.random() * 3)];
+            }
+            else if (difficulty === "hard") {
+                return operators[Math.floor(Math.random() * 4)];
+            }
+        }
+
+        function nextQuestion() {
+
+            if (infiniteMode === false && currentQuestion >= totalQuestions) {
+                endQuiz();
+                return;
+            }
+
+
+            currentQuestion++;
+            infiniteModeCount++;
+
+
+            if (quizType === 'multipleChoice') {
+                generateMultipleChoice();
+            } else {
+                generateQuestion();
+            }
+
+
+            resetUI();
+        }
+
+        function generateQuestion() {
+            const levels = ["easy", "normal", "hard"];
+
+
+            if (infiniteMode === true) {
+                const randomDifficulty = levels[Math.floor(Math.random() * levels.length)];
+                difficulty = randomDifficulty; 
+
+                
+                if (difficulty === "easy") {
+                    easy();
+                } else if (difficulty === "normal") {
+                    normal();
+                } else if (difficulty === "hard") {
+                    hard();
+                }
+            }
+            else {
+               
+                if (difficulty === "easy") {
+                    easy();
+                } else if (difficulty === "normal") {
+                    normal();
+                } else if (difficulty === "hard") {
+                    hard();
+                }
+                resetTimer();
+            }
+
+           
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('label').style.display = 'block';
+            document.getElementById('label').innerText = `${num1} ${operator1} ${num2} ${operator2 || ''} ${num3 || ''} ${operator3 || ''} ${num4 || ''} = ?`;
+
+
+
+        }
+
+
+
+        function generateMultipleChoice() {
+            generateQuestion();
+            const correctAnswer = ans.toFixed(2);
+            const choices = [correctAnswer];
+            while (choices.length < 4) {
+                const choice = (parseFloat(correctAnswer) + Math.floor(Math.random() * 10) - 5).toFixed(2);
+                if (!choices.includes(choice) && choice !== correctAnswer) {
+                    choices.push(choice);
+                }
+            }
+            choices.sort(() => Math.random() - 0.5);
+            document.getElementById('multipleChoiceOptions').style.display = 'block';
+            document.getElementById('answer').style.display = 'none';
+            const buttons = document.querySelectorAll('.choice');
+            buttons.forEach((btn, index) => {
+                btn.innerText = choices[index];
+                btn.disabled = false;
+                btn.classList.remove("selected");
+            });
+            selectedChoice = null;
+        }
+
+        function easy() {
+            num1 = random_num();
+            num2 = random_num();
+            operator1 = random_op();
+            ans = evalSafe(`${num1} ${operator1} ${num2}`);
+            document.getElementById("label").innerText = `${num1} ${operator1} ${num2} = ?`;
+        }
+
+        function normal() {
+            num1 = random_num();
+            num2 = random_num();
+            num3 = random_num();
+            operator1 = random_op();
+            operator2 = random_op();
+            ans = evalSafe(`${num1} ${operator1} ${num2} ${operator2} ${num3}`);
+            document.getElementById("label").innerText = `${num1} ${operator1} ${num2} ${operator2} ${num3} = ?`;
+        }
+
+        function hard() {
+            num1 = random_num();
+            num2 = random_num();
+            num3 = random_num();
+            num4 = random_num();
+            operator1 = random_op();
+            operator2 = random_op();
+            operator3 = random_op();
+            ans = evalSafe(`${num1} ${operator1} ${num2} ${operator2} ${num3} ${operator3} ${num4}`);
+            document.getElementById("label").innerText = `${num1} ${operator1} ${num2} ${operator2} ${num3} ${operator3} ${num4} = ?`;
+        }
+
+        function startInfiniteMode() {
+            infiniteMode = true;
+            startQuiz();
+        }
+
+        function evalSafe(expression) {
+            try {
+                const result = eval(expression);
+                return parseFloat(result.toFixed(2));
+            } catch {
+                return NaN;
+            }
+        }
+
+        function resetUI() {
+            document.getElementById("result").value = "";
+            document.getElementById("answer").value = "";
+            document.getElementById('multipleChoiceOptions').style.display = quizType === 'multipleChoice' ? 'block' : 'none';
+            document.getElementById('answer').style.display = quizType === 'identification' ? 'block' : 'none';
+            document.getElementById('submit').style.display = 'block';
+            document.getElementById('next').style.display = 'none';
+        }
+
+        function selectChoice(btn) {
+            selectedChoice = parseFloat(btn.innerText);
+            const buttons = document.querySelectorAll('.choice');
+            buttons.forEach(button => button.classList.remove("selected"));
+            btn.classList.add("selected");
+        }
+
+
+
+        function submitAnswer() {
+            if (quizType === 'multipleChoice' && selectedChoice === null) {
+                document.getElementById('result').style.display = 'block';
+                document.getElementById("result").innerText = "Please select an answer before submitting.";
+                document.getElementById("result").classList.add("error");
+                return; 
+            }
+            const user_ans = quizType === 'multipleChoice' ? selectedChoice : parseFloat(document.getElementById("answer").value.trim());
+            const resultField = document.getElementById("result");
+            if (isNaN(user_ans)) {
+                document.getElementById('result').style.display = 'block';
+                document.getElementById("result").innerText = "Invalid input! Please enter a valid number.";
+                document.getElementById("result").classList.add("error");
+                return;
+            }
+            else if (user_ans === ans) {
+                document.getElementById('result').style.display = 'block';
+                resultField.innerText = "Correct!";
+                resultField.classList.remove("error");
+                resultField.classList.add("result");
+                score++;
+            } else {
+                document.getElementById('result').style.display = 'block';
+                resultField.innerText = `Incorrect! The correct answer is ${ans}`;
+                resultField.classList.add("error");
+            }
+
+            if (infiniteMode !== true) {
+                clearInterval(timerInterval);
+            }
+
+            document.getElementById('submit').style.display = 'none';
+            document.getElementById('next').style.display = 'block';
+        }
+
+        function endQuiz() {
+            document.querySelector('.quiz_page').style.display = 'none';
+            if (infiniteMode === true) {
+                clearInterval(timerInterval)
+                document.getElementById('result').style.display = 'none';
+                document.getElementById('timer').style.display = 'none';
+                document.getElementById('label').style.display = 'none';
+                document.getElementById('scoreArea').style.display = 'block';
+                document.getElementById('scoreArea').textContent = `Infinite Mode Completed! Your score:  ${score} / ${infiniteModeCount}`;
+                document.getElementById('endOption').style.display = 'block';
+            }
+            else {
+                document.getElementById('result').style.display = 'none';
+                document.getElementById('timer').style.display = 'none';
+                document.getElementById('label').style.display = 'none';
+                document.getElementById('scoreArea').style.display = 'block';
+                document.getElementById('scoreArea').textContent = `Quiz completed! Your score: ${score} / ${totalQuestions}`;
+                document.getElementById('endOption').style.display = 'block';
+            }
+
+        }
+
+        
+        document.getElementById("answer").addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                user_ans = parseFloat(document.getElementById("answer").value.trim());
+
+                if (!answerSubmitted) {
+                    if (isNaN(user_ans)) {
+                        document.getElementById('result').style.display = 'block';
+                        document.getElementById("result").innerText = "Invalid input! Please enter a valid number.";
+                        document.getElementById("result").classList.add("error");
+                        return;
+                    }
+                    else {
+                        submitAnswer();
+                        answerSubmitted = true;
+                    }
+                }
+                else {
+                    nextQuestion();
+                    answerSubmitted = false;
+                }
+            }
+        });
+
+        function retake() {
+            infiniteModeCount = 0;
+            currentQuestion = 0;
+            score = 0;
+
+            document.getElementById('scoreArea').style.display = 'none';
+            document.getElementById('endOption').style.display = 'none';
+            document.getElementById('label').style.display = 'none';
+            document.getElementById('timer').style.display = 'none';
+            startQuiz();
+
+        }
+
+        function changeDifficulty() {
+            infiniteMode = false;
+            infiniteModeCount = 0;
+            currentQuestion = 0;
+            score = 0;
+
+
+            document.getElementById('scoreArea').style.display = 'none';
+            document.getElementById('endOption').style.display = 'none';
+            document.getElementById('label').style.display = 'none';
+            document.getElementById('timer').style.display = 'none';
+
+            showselectionpage()
+        }
+
+        function returnMenu() {
+            window.location.href = "../main.html";
+        }
+
+    </script>
+
+</body>
+
+</html>

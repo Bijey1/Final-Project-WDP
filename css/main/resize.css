@@ -1,0 +1,114 @@
+@media (max-width: 2800px) {
+  #main-content {
+    grid-template-columns: 200px 200px 200px 200px 200px 200px;
+    column-gap: 150px;
+  }
+}
+
+/* 2xl */
+@media (max-width: 2560px) {
+  #main-content {
+    grid-template-columns: 200px 200px 200px 200px 200px 200px;
+    column-gap: 150px;
+  }
+}
+
+@media (max-width: 2332px) {
+  #main-content {
+    grid-template-columns: 200px 200px 200px 200px 200px;
+  }
+}
+
+@media (max-width: 1983px) and (min-width: 1536px) {
+  .header {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 1980px) and (min-width: 1635px) {
+  #main-content {
+    grid-template-columns: 200px 200px 200px 200px;
+  }
+}
+
+@media (max-width: 1630px) and (min-width: 1289px) {
+  #main-content {
+    grid-template-columns: 200px 200px 200px;
+  }
+  .header-right {
+    column-gap: 20px;
+  }
+  .header p {
+    font-size: 15px;
+  }
+}
+
+/* md */
+@media (max-width: 1280px) and (min-width: 768px) {
+  #main-content {
+    grid-template-columns: 200px 200px;
+    margin-left: 50px;
+  }
+  .popup-container {
+    left: 15%;
+    top: 30%;
+  }
+}
+
+@media (max-width: 425px) {
+  #main-content {
+    grid-template-columns: 200px;
+    margin-left: 0;
+    padding: 0;
+    padding-top: 150px;
+    padding-left: 60px;
+  }
+  #main-content div {
+  }
+  .drop-container-hide {
+    transform: translateX(-100px);
+  }
+  .drop-container-hide:active {
+    animation: show;
+  }
+  @keyframes show {
+    from {
+    } /* starting width */
+    to {
+      transform: translateX(0);
+    } /* final width */
+  }
+
+  .popup-container {
+    width: 70%;
+    height: 350px;
+    left: 10%;
+    padding-bottom: 40px;
+  }
+  .popup-container p {
+    line-height: 60px;
+  }
+  .below div {
+    margin: 5px;
+  }
+  .types {
+    left: -100px;
+    column-gap: 0px;
+  }
+  label:last-of-type {
+    margin-left: -10px;
+  }
+  .types p:last-of-type {
+    margin-left: -50px;
+  }
+  .types p {
+    font-size: 20px;
+  }
+  .multiple-buttonDiv {
+    position: absolute;
+    top: 170px;
+    left: 110px;
+  }
+  #create-choice {
+  }
+}

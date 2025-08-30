@@ -1,0 +1,79 @@
+.icon {
+  width: 10vw; /* Dynamic width based on viewport */
+  max-width: 100px; /* Set a maximum size */
+  min-width: 30px; /* Set a minimum size */
+  opacity: 0.19;
+  position: fixed;
+  top: -100px; /* Starting position at the top of the viewport */
+  z-index: 2;
+  animation: fall 30s linear infinite; /* Continuous downward motion */
+  pointer-events: none;
+}
+.batch1 {
+  animation-delay: 0s;
+}
+.batch2 {
+  animation-delay: 8s;
+}
+.batch3 {
+  animation-delay: 18s;
+}
+
+#pencil {
+  right: 1%;
+}
+
+#globe {
+  right: 16%;
+}
+
+#hat {
+  right: 36%;
+}
+
+#book {
+  right: 68%;
+}
+
+#calcu {
+  right: 50%;
+}
+#ruler {
+  left: 50px;
+}
+
+#sci {
+  left: 10%;
+}
+#star {
+  left: 40%;
+}
+#mag {
+  left: 70%;
+}
+#bag {
+  left: 90%;
+}
+
+/* Keyframes for the falling animation with enhanced sway */
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg); /* Start position */
+  }
+  15% {
+    transform: translateY(20vh) rotate(15deg); /* Sway to the right */
+  }
+  30% {
+    transform: translateY(40vh) rotate(-15deg); /* Sway to the left */
+  }
+  45% {
+    transform: translateY(60vh) rotate(15deg); /* Sway to the right */
+  }
+  60% {
+    transform: translateY(80vh) rotate(-15deg); /* Sway to the left */
+  }
+
+  100% {
+    transform: translateY(150vh) rotate(0deg); /* Move down to the bottom */
+  }
+}

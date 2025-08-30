@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/button.css" />
+    <link rel="stylesheet" href="../css/main/header.css" />
+    <link rel="stylesheet" href="../css/customPage/custom.css" />
+    <link rel="stylesheet" href="../css/main/icons.css" />
+  </head>
+
+  <!--CUSTOM SECTION HTML-->
+  <body>
+    <!--Floating Icons-->
+    <img id="book" class="icon bacth1" src="../background-image/book.png" />
+    <img id="globe" class="icon bacth1" src="../background-image/globe.png" />
+    <img id="pencil" class="icon bacth1" src="../background-image/pencil.png" />
+    <img id="ruler" class="icon bacth1" src="../background-image/ruler.png" />
+    <img id="hat" class="icon bacth1" src="../background-image/hat.png" />
+    <img
+      id="calcu"
+      class="icon bacth1"
+      src="../background-image/calculator.png"
+    />
+
+    <img id="sci" class="icon batch2" src="../background-image/scissors.png" />
+    <img id="star" class="icon batch2" src="../background-image/star.png" />
+    <img id="mag" class="icon batch2" src="../background-image/mag.png" />
+    <img id="bag" class="icon batch2" src="../background-image/bag.png" />
+
+    <img id="sci" class="icon batch3" src="../background-image/scissors.png" />
+    <img id="star" class="icon batch3" src="../background-image/globe.png" />
+    <img id="mag" class="icon batch3" src="../background-image/star.png" />
+    <img id="bag" class="icon batch3" src="../background-image/hat.png" />
+
+    <!--PopUp delete-->
+    <div class="popup-container">
+      <div class="popup-text-container">
+        <p class="popup-text">Delete this Row?</p>
+      </div>
+
+      <div class="below">
+        <div class="button-container-delete">
+          <button id="popdels" class="delete-button">Delete</button>
+        </div>
+
+        <div class="button-container-cancel">
+          <button id="popcans" class="cancel-button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!--PopUp confirm-->
+    <div class="confirmPop-container">
+      <div class="popup-text-container">
+        <p class="popup-text">Please finish the process</p>
+      </div>
+
+      <div class="below">
+        <div class="button-container-add">
+          <button id="okButton" class="add-button">Ok</button>
+        </div>
+      </div>
+    </div>
+
+    <!--PopUp create-->
+    <div class="popup-container-create">
+      <div class="popup-text-container">
+        <p class="popup-text">Create this quiz?</p>
+      </div>
+
+      <div class="below">
+        <div class="button-container-cancel">
+          <button id="conf" class="cancel-button">Confirm</button>
+        </div>
+
+        <div class="button-container-cancel">
+          <button id="canc" class="cancel-button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!--DROP BAR MENU-->
+    <div class="drop-container-hide" id="drop">
+      <!--HOME ICON-->
+      <div class="home-container" onclick="goHome()">
+        <img class="home head-icon" src="../image/header/home.png" />
+        <p>Home</p>
+      </div>
+      <div class="team-container">
+        <img
+          class="team team-icon"
+          src="../image/header/group.png"
+          onclick="goTeams()"
+        />
+        <p>Our Team</p>
+      </div>
+
+      <!--ABOUT ICON-->
+    </div>
+
+    <!--HEADER-->
+    <div class="header">
+      <!--MENU BUTTON-->
+      <div class="menu-container">
+        <div class="menu-img-container">
+          <img
+            class="menu-img"
+            id="menu"
+            src="../image/header/menu.png"
+            onclick="drop()"
+          />
+        </div>
+      </div>
+
+      <div class="button-container-create">
+        <!--SUBMIT BUTTON-->
+        <button class="create-button" id="back-button">Create Quiz</button>
+      </div>
+    </div>
+
+    <!--Main Content-->
+    <div class="custom-main-container" id="custom-div-container">
+      <div class="top-main-container">
+        <p class="enter-text">Enter Quiz Title</p>
+        <div class="label-container">
+          <input id="label" maxlength="25" placeholder="Required" required />
+        </div>
+      </div>
+
+      <!--Body content-->
+      <div id="divsQ-container"></div>
+    </div>
+
+    <script src="../js/custom.js"></script>
+    <script src="../js/addDiv.js"></script>
+    <script src="../js/clickCustom.js"></script>
+  </body>
+</html>

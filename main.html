@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/button.css" />
+    <link rel="stylesheet" href="css/main/header.css" />
+    <link rel="stylesheet" href="css/main/body.css" />
+    <link rel="stylesheet" href="css/main/icons.css" />
+    <link rel="stylesheet" href="css/main/resize.css" />
+  </head>
+  <body style="background-color: #c2b49c">
+    <!--Floating Icons-->
+    <img id="book" class="icon bacth1" src="background-image/book.png" />
+    <img id="globe" class="icon bacth1" src="background-image/globe.png" />
+    <img id="pencil" class="icon bacth1" src="background-image/pencil.png" />
+    <img id="ruler" class="icon bacth1" src="background-image/ruler.png" />
+    <img id="hat" class="icon bacth1" src="background-image/hat.png" />
+    <img id="calcu" class="icon bacth1" src="background-image/calculator.png" />
+
+    <img id="sci" class="icon batch2" src="background-image/scissors.png" />
+    <img id="star" class="icon batch2" src="background-image/star.png" />
+    <img id="mag" class="icon batch2" src="background-image/mag.png" />
+    <img id="bag" class="icon batch2" src="background-image/bag.png" />
+
+    <img id="sci" class="icon batch3" src="background-image/ruler.png" />
+    <img id="star" class="icon batch3" src="background-image/globe.png" />
+    <img id="mag" class="icon batch3" src="background-image/star.png" />
+    <img id="bag" class="icon batch3" src="background-image/hat.png" />
+
+    <div class="popup-container">
+      <!--PopUp-->
+      <div class="popup-text-container">
+        <p class="popup-text">Are you sure?</p>
+      </div>
+
+      <div class="below">
+        <div class="button-container-delete">
+          <button id="popdel" class="delete-button">Delete</button>
+        </div>
+
+        <div class="button-container-cancel">
+          <button id="popcan" class="cancel-button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!--Popup for multiple choice-->
+    <div class="popup-container multiple">
+      <div class="button-container-x" id="x-choiceDiv">
+        <button onclick="popHideM()" id="x-choiceBut" class="x-button">
+          X
+        </button>
+      </div>
+      <div class="popup-text-container">
+        <p class="popup-text multi-text">Choose Quiz Type</p>
+      </div>
+
+      <div class="below types">
+        <p id="ty" class="tChoice">Type Answer</p>
+        <p id="mult" class="tChoice">Multiple Choice</p>
+
+        <input
+          value="1"
+          class="rad"
+          name="quiz-type"
+          type="radio"
+          id="type-answer"
+          checked
+        />
+        <label for="type-answer"><div class="tick"></div></label>
+
+        <input
+          value="2"
+          class="rad"
+          name="quiz-type"
+          type="radio"
+          id="multiple-choice"
+        />
+        <label for="multiple-choice"><div class="tick"></div></label>
+
+        <div class="multiple-buttonDiv button-container-create">
+          <button id="create-choice" class="create-button">Create</button>
+        </div>
+      </div>
+    </div>
+
+    <header class="header">
+      <!--Header-->
+      <div class="header-left">
+        <!--Header-->
+        <div class="menu-container">
+          <div class="menu-img-container">
+            <img
+              class="menu-img"
+              id="menu"
+              src="image/header/menu.png"
+              onclick="drop()"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="header-middle">
+        <p id="section-label" style="font-size: 30px" ;>MAIN MENU</p>
+      </div>
+
+      <div class="header-right">
+        <div class="time-container">
+          <div class="time">
+            <p></p>
+          </div>
+        </div>
+
+        <div class="profile-container">
+          <!--Profile-->
+          <div class="img-container">
+            <img class="profile-img" src="image/header/user.png" />
+          </div>
+
+          <div class="text-profile-container">
+            <p class="text-content">
+              Veejay Bermejo <br />
+              ID:1000000
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!--Body of the Content-->
+    <div class="body-container">
+      <div class="drop-container-hide" id="drop">
+        <!--HOME ICON-->
+        <div class="home-container">
+          <img class="home head-icon" src="image/header/home.png" />
+          <p>Home</p>
+        </div>
+
+        <!--ABOUT ICON-->
+        <div class="about-container">
+          <img class="about head-icon" src="image/header/about.png" />
+          <p>About</p>
+        </div>
+
+        <!--OUR TEAM-->
+        <div class="team-container">
+          <img class="team head-icon" src="image/header/group.png" />
+          <p>Our Team</p>
+        </div>
+      </div>
+
+      <div id="main-content">
+        <!--MAIN CONTENT-->
+        <div class="math-container card">
+          <div class="button-container-x hiddenBut">
+            <button class="x-button">X</button>
+          </div>
+          <p>Math Quiz</p>
+
+          <div class="button-container-start zin">
+            <a href="html/math_quiz.html">
+              <button class="start-button math-start">Start</button>
+            </a>
+          </div>
+
+          <div class="bg-maths">
+            <!-- plantes Background -->
+            <img class="planets pi" width="45px" src="image/pi.png" />
+            <img class="earth divide" width="70px" src="image/divide.png" />
+            <img class="mol" width="70px" src="image/add.png" />
+            <img class="dna" width="50px" src="image/times.png" />
+            <img class="atom bracket" width="55px" src="image/minus.png" />
+            <img class="sat rot" width="60px" src="image/root.png" />
+          </div>
+          <div class="bg-math">
+            <img
+              style="
+                position: absolute;
+                left: 2%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              width="20px"
+              class="iconsMain batch1"
+              src="image/add.png"
+            />
+            <img
+              width="20px"
+              style="
+                position: absolute;
+                left: 30%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              class="iconsMain batch1"
+              src="image/minus.png"
+            />
+            <img
+              class="iconsMain batch1"
+              width="20px"
+              style="
+                position: absolute;
+                left: 60%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              src="image/times.png"
+            />
+            <img
+              width="20px"
+              class="iconsMain batch1"
+              style="
+                position: absolute;
+                left: 85%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              src="image/divide.png"
+            />
+
+            <img
+              style="
+                position: absolute;
+                left: 2%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              width="20px"
+              class="iconsMain batch2M"
+              src="image/times.png"
+            />
+            <img
+              width="20px"
+              style="
+                position: absolute;
+                left: 30%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              class="iconsMain batch2M"
+              src="image/divide.png"
+            />
+            <img
+              class="iconsMain batch2M"
+              width="20px"
+              style="
+                position: absolute;
+                left: 60%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              src="image/add.png"
+            />
+            <img
+              width="20px"
+              class="iconsMain batch2M"
+              style="
+                position: absolute;
+                left: 85%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              src="image/minus.png"
+            />
+
+            <img
+              style="
+                position: absolute;
+                left: 2%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              width="20px"
+              class="iconsMain batch3M"
+              src="image/minus.png"
+            />
+            <img
+              width="20px"
+              style="
+                position: absolute;
+                left: 30%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              class="iconsMain batch3M"
+              src="image/times.png"
+            />
+            <img
+              class="iconsMain batch3M"
+              width="20px"
+              style="
+                position: absolute;
+                left: 60%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              src="image/divide.png"
+            />
+            <img
+              width="20px"
+              class="iconsMain batch3M"
+              style="
+                position: absolute;
+                left: 85%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              src="image/add.png"
+            />
+
+            <img
+              style="
+                position: absolute;
+                left: 2%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              width="20px"
+              class="iconsMain batch4M"
+              src="image/add.png"
+            />
+            <img
+              width="20px"
+              style="
+                position: absolute;
+                left: 30%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              class="iconsMain batch4M"
+              src="image/minus.png"
+            />
+            <img
+              class="iconsMain batch4M"
+              width="20px"
+              style="
+                position: absolute;
+                left: 60%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              src="image/times.png"
+            />
+            <img
+              width="20px"
+              class="iconsMain batch4M"
+              style="
+                position: absolute;
+                left: 85%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              src="image/divide.png"
+            />
+
+            <img
+              style="
+                position: absolute;
+                left: 2%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              width="20px"
+              class="iconsMain batch5M"
+              src="image/minus.png"
+            />
+            <img
+              width="20px"
+              style="
+                position: absolute;
+                left: 30%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              class="iconsMain batch5M"
+              src="image/times.png"
+            />
+            <img
+              class="iconsMain batch5M"
+              width="20px"
+              style="
+                position: absolute;
+                left: 60%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              src="image/divide.png"
+            />
+            <img
+              width="20px"
+              class="iconsMain batch5M"
+              style="
+                position: absolute;
+                left: 85%;
+                filter: grayscale(100%) brightness(0) contrast(100%);
+              "
+              src="image/add.png"
+            />
+          </div>
+        </div>
+
+        <div class="science-container card">
+          <div class="button-container-x hiddenBut">
+            <button class="x-button">X</button>
+          </div>
+          <p>Science Quiz</p>
+          <div class="button-container-start zin">
+            <a href="html/science-quiz.html">
+              <button class="start-button science-start">Start</button>
+            </a>
+          </div>
+          <div class="bg-math">
+            <!-- Star Background -->
+            <div id="stars"></div>
+            <div id="stars2"></div>
+            <div id="stars3"></div>
+          </div>
+
+          <div class="bg-math">
+            <!-- plantes Background -->
+            <img class="planets" width="70px" src="image/jupiter.png" />
+            <img class="earth" width="70px" src="image/earth.png" />
+            <img class="mol" width="50px" src="image/mol.png" />
+            <img class="dna" width="50px" src="image/dna.png" />
+            <img class="atom" width="70px" src="image/atom.png" />
+            <img class="sat" width="70px" src="image/sat.png" />
+          </div>
+        </div>
+
+        <div class="english-container card">
+          <div class="button-container-x hiddenBut">
+            <button class="x-button">X</button>
+          </div>
+          <p>English Quiz</p>
+          <div class="button-container-start zin">
+            <a href="html/english-quiz.html">
+              <button class="start-button english-start">Start</button>
+            </a>
+          </div>
+
+          <div class="bg-math">
+            <!-- plantes Background -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/click.js"></script>
+    <script src="js/addDiv.js"></script>
+    <script src="js/animate.js"></script>
+    <script src="js/custom.js"></script>
+    <script>
+      const snowContent = ["+", "-", "&#10006", "/"];
+      const random = (num) => {
+        return Math.floor(Math.random() * num);
+      };
+
+      const getRandomStyles = () => {
+        const top = random(90);
+        const left = random(80);
+        const dur = random(20) + 10;
+        const size = random(5) + 25;
+        return `
+        top: -${top}%;
+        left: ${left}%;
+        font-size: ${20}px;
+      
+        `;
+      };
+
+      const createSnow = (num) => {
+        const snowContainer = document.getElementById("snow-container"); // Reference the snow-container
+        for (let i = 0; i < num; i++) {
+          let snow = document.createElement("div");
+          snow.className = "snow";
+          snow.style.cssText = getRandomStyles();
+          snow.innerHTML = snowContent[random(4)]; // Randomly select snowflakes
+          snowContainer.appendChild(snow);
+        }
+      };
+
+      window.addEventListener("load", () => {
+        createSnow(20); // Create 30 snowflakes
+      });
+    </script>
+  </body>
+</html>

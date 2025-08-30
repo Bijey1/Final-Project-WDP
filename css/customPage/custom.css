@@ -1,0 +1,486 @@
+* {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0;
+  border-color: #383737;
+}
+
+body {
+  background-color: rgb(194, 180, 156);
+  position: relative;
+  z-index: 20;
+}
+/* POPUP CONTAINER */
+.popup-container,
+.confirmPop-container,
+.popup-container-create {
+  text-align: center;
+  padding: 25px;
+  position: fixed;
+  z-index: 40;
+  width: 450px;
+  height: 300px;
+  background-color: rgb(223, 214, 197);
+  border-radius: 50px;
+  border-color: black;
+  box-shadow: 10px 10px 0px rgb(97, 93, 86);
+  display: none;
+  animation-name: pop;
+  animation-duration: 0.5s;
+  left: 35%;
+  top: 30%;
+  border: #383737 7px;
+  align-content: center;
+  border: solid 5px black;
+}
+.confirmPop-container {
+  overflow: hidden;
+  height: 350px;
+  padding-bottom: 10px;
+}
+.confirmPop-container p {
+  color: black;
+  line-height: 70px;
+  margin-top: 10px;
+}
+.popup-container div,
+.confirmPop-container div,
+.popup-container-create div {
+  border-color: #383737;
+  margin: 10px;
+}
+
+#conf {
+  background-color: rgb(0, 167, 109);
+  box-shadow: 0px 10px 0px rgb(0, 117, 76);
+}
+#okButton {
+  color: white;
+}
+
+@keyframes pop {
+  /*Pop up animation*/
+  0% {
+    transform: scale(0, 0);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+.popup-text {
+  font-size: 40px;
+  letter-spacing: 1px;
+  line-height: 100px;
+  margin-top: 50px;
+  margin-bottom: 30px;
+  color: black;
+}
+
+/* HEADER */
+.header {
+  height: 85px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  position: fixed;
+  z-index: 25;
+  box-shadow: none;
+  border-color: rgb(214, 206, 191);
+  box-shadow: 0px 4px 5px rgb(165, 159, 148);
+  justify-content: start;
+  align-items: center;
+  padding-left: 7px;
+  gap: 40px;
+}
+.title-header {
+  position: absolute;
+  left: 50%;
+}
+.title-header p {
+  font-size: 30px;
+  color: black;
+}
+
+.drop-container-hide {
+  position: fixed;
+  margin-top: 80px;
+  z-index: 25;
+}
+.drop-container-hide p {
+  color: black;
+}
+.drop-container-hide div:hover {
+  text-decoration-color: black;
+}
+
+/*BODY*/
+.custom-main-container {
+  /*The main Content container */
+  display: grid;
+  row-gap: 100px;
+  position: relative;
+  z-index: 20;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  padding-top: 100px;
+  padding-left: 90px;
+}
+
+.top-main-container {
+  /* Top part of body contaienr */
+  text-align: center;
+  justify-self: center;
+  margin-top: 50px;
+  display: grid;
+  grid-template-rows: 100px 200px;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(128, 128, 128);
+  border-style: solid;
+  border-width: 7px;
+  text-align: center;
+  width: 600px;
+  padding-bottom: 10px;
+  padding-top: 20px;
+  border-radius: 60px;
+  position: relative;
+  z-index: 20;
+  border: 8px dashed black;
+  border-radius: 60px;
+  box-shadow: 8px 10px 20px rgba(0, 0, 0, 0.5);
+  transition: background-color 0.4s ease;
+}
+
+.enter-text {
+  /* Enter label text */
+  font-size: 50px;
+  text-align: center;
+  color: white;
+}
+#label {
+  /*INPUT LABEL */
+  color: black;
+  width: 400px;
+  height: 90px;
+  border-radius: 37px;
+  align-items: center;
+  text-align: center;
+  border: none;
+  font-size: 30px;
+  background-color: white;
+  outline: none;
+}
+
+.label-container {
+  border-style: solid;
+  border-radius: 40px;
+  border-color: black;
+  border-width: 3.5px;
+}
+
+/* BOTTOM PART OF BODY */
+#divsQ-container {
+  /* Divs container in body */
+  justify-self: center;
+  border-style: dashed;
+  border-width: 8px;
+  border-color: black;
+  background-color: rgb(128, 128, 128);
+  width: 1200px;
+  height: 100%;
+  border-radius: 50px;
+  display: grid;
+  grid-template-columns: 400px 400px;
+  justify-content: center;
+  align-items: center;
+  column-gap: 100px;
+  row-gap: 50px;
+  padding-top: 60px;
+  padding-right: 15px;
+}
+.button-container-delete,
+.button-container-cancel {
+  border-color: black;
+  box-shadow: 4px 4px 2px rgb(112, 110, 110);
+  width: 100px;
+}
+.delete-button,
+.cancel-button {
+  width: 100.5px;
+}
+.cancel-button {
+  color: white;
+}
+.delete-button {
+  background-color: rgb(213, 69, 108);
+}
+#delDiv,
+#adDiv {
+  width: 100px;
+  border-radius: 60px;
+  justify-self: center;
+  position: relative;
+  top: -30px;
+}
+
+#adBut {
+  border-radius: 60px;
+  width: 100px;
+}
+.button-container-add {
+  border-color: black;
+
+  justify-self: center;
+  box-shadow: 4px 5px 2px rgba(0, 0, 0, 0.5);
+}
+.button-container-plus {
+  border-color: black;
+}
+.plus-button {
+  /* BACK BUTTON */
+  font-size: 20px;
+}
+
+.questionDiv,
+.answerDiv {
+  background-color: lightgray;
+  border-color: black;
+  color: black;
+  height: 250px;
+  width: 400px;
+  border-radius: 50px;
+  border-style: dashed;
+  border-width: 7px;
+  text-align: center;
+  justify-self: center;
+  padding: 10px;
+  box-shadow: 9px 9px 8px rgba(0, 0, 0, 0.5);
+  animation-name: ad;
+  animation-duration: 0.5s;
+  transition: background-color 0.4s ease;
+  position: relative;
+}
+/*Add animation */
+
+@keyframes ad {
+  to {
+    transform: scale(1, 1);
+  }
+  from {
+    transform: scale(0, 0);
+  }
+}
+
+.deleteAnim {
+  /* Delete animation  */
+  animation-name: del;
+  animation-duration: 0.7s;
+}
+@keyframes del {
+  from {
+    transform: scale(1, 1);
+  }
+  to {
+    transform: scale(0, 0);
+  }
+}
+
+.question-count,
+.answer-count {
+  color: black;
+  font-size: 30px;
+  transition: background-color 0.4s ease;
+}
+.question-input,
+.answer-input {
+  border-width: 4px;
+  border-color: black;
+  color: black;
+  height: 180px;
+  width: 350px;
+  border-radius: 30px;
+  margin-top: 10px;
+  padding: 20px;
+  resize: none;
+  text-align: center;
+  box-sizing: border-box;
+  outline: none;
+  background-color: ivory;
+}
+#xCreateDiv {
+  width: 90px;
+  top: 40%;
+  right: -30%;
+  position: absolute;
+}
+#delButs {
+  width: 90px;
+}
+
+.types {
+  margin-top: 70px;
+  display: grid;
+  grid-template-columns: 200px 200px;
+  position: absolute;
+  top: 20%;
+  left: 15%;
+  column-gap: 10px;
+
+  width: 100%;
+  margin: 70px;
+  padding: 0;
+  left: 0;
+}
+
+.multiple {
+  padding-bottom: 65px;
+  display: block;
+}
+.tChoice {
+  font-size: 20px;
+}
+.multi-text {
+  line-height: normal;
+  justify-self: center;
+  align-self: start;
+}
+.multiple-buttonDiv {
+  margin-top: 20px;
+  grid-column: span 2;
+}
+#x-choiceDiv {
+  position: absolute;
+  right: 5%;
+}
+label {
+  margin: 0 25px;
+  width: 50px;
+  height: 50px;
+  border: 10px solid ivory;
+  border-radius: 12.5%;
+  transition: 400ms 100ms ease-out;
+  justify-self: center;
+}
+
+label:hover {
+  border-color: tomato;
+}
+
+input[type="radio"] {
+  position: absolute;
+  left: -1000px;
+}
+
+.tick {
+  position: relative;
+  right: -25px;
+  top: -20px;
+  width: 10px;
+  height: 40px;
+  border-right: 25px solid #4c8c8c;
+  border-bottom: 25px solid #4c8c8c;
+  transform: rotate(45deg) scale(0);
+  opacity: 0;
+  transition: all 600ms cubic-bezier(0.175, 0.885, 0.32, 1.5);
+}
+
+.tick:before {
+  content: "";
+  position: absolute;
+  left: -12.5px;
+  bottom: -25px;
+  border: 12.5px solid #4c8c8c;
+  border-radius: 50%;
+}
+
+.tick:after {
+  content: "";
+  position: absolute;
+  right: -25px;
+  top: -12.5px;
+  border: 12.5px solid #4c8c8c;
+  border-radius: 50%;
+}
+
+input[type="radio"]:checked + label .tick {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+input[type="radio"]:focus + label {
+  animation-name: cb-pop;
+  animation-duration: 400ms;
+  animation-iteration-count: 1;
+  animation-timing-function: linear;
+}
+
+@keyframes cb-pop {
+  0% {
+    transform: scale(1);
+  }
+  33% {
+    transform: scale(0.9);
+  }
+  66% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/*Multiple choice inputs */
+.multiP {
+  color: black;
+}
+
+.answer-inputM {
+  margin-top: 15px;
+  background-color: ivory;
+}
+.answer-inputM::placeholder {
+  color: rgb(74, 71, 71);
+}
+
+.answer-inputM {
+  border-width: 4px;
+  border-color: black;
+  caret-color: black;
+  color: ivory;
+  padding: 5px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 30px;
+  width: 350px;
+  resize: none;
+  text-align: center;
+  box-sizing: border-box;
+  outline: none;
+  margin-top: 5px;
+  background-color: ivory;
+  transition: background-color 0.4s ease;
+  align-content: center;
+}
+
+.answerDivM {
+  background-color: lightgray;
+  border-color: black;
+  color: black;
+  height: 350px;
+  width: 400px;
+  border-radius: 50px;
+  border-style: dashed;
+  border-width: 7px;
+  text-align: center;
+  justify-self: center;
+  padding: 10px;
+  box-shadow: 9px 9px 8px rgba(0, 0, 0, 0.5);
+
+  transition: background-color 0.4s ease;
+  position: relative;
+  padding-bottom: 12px;
+}

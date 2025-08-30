@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>English Quiz</title>
+
+    <!-- Import font -->
+    <link
+      href="https://fonts.googleapis.com/css?family=Lato:300,400,700"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <style>
+      main {
+        background: url(engbg.jpeg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Pacifico", cursive;
+        height: 100vh;
+        padding: 20px;
+        text-align: center;
+      }
+
+      #snow-container {
+        height: 100vh;
+        overflow: hidden;
+        position: absolute;
+        top: 0;
+        transition: opacity 500ms;
+        width: 100%;
+      }
+
+      .snow {
+        animation: fall ease-in infinite, sway ease-in-out infinite,
+          rotate ease-in-out infinite;
+        color: skyblue;
+        position: absolute;
+      }
+
+      footer .heart {
+        color: #dc143c;
+      }
+
+      @keyframes fall {
+        0% {
+          opacity: 0;
+        }
+
+        50% {
+          opacity: 1;
+        }
+
+        100% {
+          top: 100vh;
+          opacity: 1;
+        }
+      }
+
+      @keyframes sway {
+        0% {
+          margin-left: 0;
+        }
+
+        25% {
+          margin-left: 50px;
+        }
+
+        50% {
+          margin-left: -50px;
+        }
+
+        75% {
+          margin-left: 50px;
+        }
+
+        100% {
+          margin-left: 0;
+        }
+      }
+
+      @keyframes rotate {
+        0% {
+          transform: rotate(0deg) scale(1);
+          opacity: 0;
+        }
+
+        50% {
+          opacity: 1;
+        }
+
+        100% {
+          transform: rotate(360deg) scale(1.2);
+          opacity: 0.9;
+        }
+      }
+
+      /* Parallax Background Style */
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        font-family: "Comic Sans MS", cursive, sans-serif;
+        background: url(engbg.jpeg);
+        color: #ffffff;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+        /* Soft white-blue for readability on dark background */
+      }
+
+      /* Quiz Style */
+      .wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .timer {
+        /* Timer style */
+        position: absolute;
+        top: 10px;
+        /* Distance from the top of the screen */
+        left: 50%;
+        /* Center horizontally */
+        transform: translateX(-50%);
+        /* Adjust for exact center alignment */
+        background-color: rgba(0, 0, 0, 0.5);
+        /* Optional styling */
+        color: #e0e8f9;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 20px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .quiz-container {
+        display: flex;
+        justify-content: center;
+        width: 80%;
+      }
+
+      .card {
+        background-color: #2e3a4eb6;
+        /* Dark blue background */
+        border: 2px solid #e0e8f9;
+        /* white-blue border */
+        border-radius: 15px;
+        padding: 20px;
+        width: 250px;
+        text-align: center;
+        color: #e0e8f9;
+        /* Match text color for better readability */
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .difficulty-container,
+      .quiz-area,
+      .score-area {
+        border: 2px solid #e0e8f9;
+        /* white-blue border */
+        border-radius: 15px;
+        display: none;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        background-color: #2e3a4eb6;
+        /* Dark shade for quiz area */
+        text-shadow: 0 0 5px #ffffff, 0 0 5px #747474;
+        color: #ffffff;
+        text-align: center;
+      }
+
+      h1,
+      h2,
+      h3 {
+        text-shadow: 0 0 3px #ffffff, 0 0 5px #000000;
+        color: #000000;
+        /* Light blue for headings */
+      }
+
+      /* Button Styles */
+      button {
+        text-shadow: 0 0 5px #ffffff, 0 0 5px #000000;
+        background-color: #3b4d66;
+        /* blue-gray for buttons */
+        color: #ffffff;
+        padding: 10px 20px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        margin: 5px;
+        transition: background-color 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      button:hover {
+        background-color: #20242b;
+        /* Slightly lighter for hover effect */
+      }
+
+      * {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+          sans-serif;
+        padding: 0;
+        margin: 0;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="snow-container" title="Click anywhere to remove snow"></div>
+
+    <!-- Timer -->
+    <div class="timer" id="timer" style="display: none">
+      Time left: 20 seconds
+    </div>
+
+    <!-- Quiz Content -->
+    <div class="wrapper">
+      <!-- Title with Parallax Background -->
+      <div id="title">
+        <h1>English Quiz!!</h1>
+      </div>
+
+      <!-- Main Quiz Start Area -->
+      <div class="quiz-container">
+        <div class="science-container card">
+          <h3>Are You Ready?</h3>
+          <button onclick="openDifficultySelection()">Start Quiz</button>
+        </div>
+      </div>
+
+      <!-- Difficulty Selection -->
+      <div class="difficulty-container" id="difficultySelection">
+        <h2>Select Difficulty</h2>
+        <button onclick="startQuiz('easy')">Easy</button>
+        <button onclick="startQuiz('normal')">Normal</button>
+        <button onclick="startQuiz('hard')">Hard</button>
+      </div>
+
+      <!-- Quiz Display -->
+      <div class="quiz-area" id="quizArea">
+        <h2 id="quizTitle"></h2>
+        <div id="questionDisplay"></div>
+        <div id="answerButtons"></div>
+        <button
+          class="next-button"
+          id="nextButton"
+          onclick="nextQuestion()"
+          style="display: none"
+        >
+          Next
+        </button>
+      </div>
+
+      <!-- Score Display with Options -->
+      <div class="score-area" id="scoreArea"></div>
+      <div class="end-options" id="endOptions" style="display: none">
+        <button onclick="retakeQuiz()">Retake Quiz</button>
+        <button onclick="changeDifficulty()">Change Difficulty</button>
+        <button onclick="returnToMenu()">Return to Main Menu</button>
+      </div>
+    </div>
+
+    <script>
+      let timer;
+      let timeLeft = 20; // Set time limit
+      let selectedDifficulty = "";
+
+      function startTimer() {
+        timeLeft = 20;
+        document.getElementById(
+          "timer"
+        ).textContent = `Time left: ${timeLeft} seconds`;
+
+        timer = setInterval(() => {
+          timeLeft--;
+          document.getElementById(
+            "timer"
+          ).textContent = `Time left: ${timeLeft} seconds`;
+
+          if (timeLeft <= 0) {
+            clearInterval(timer);
+            nextQuestion(); // Automatically move to the next question when time runs out
+          }
+        }, 1000);
+      }
+
+      function resetTimer() {
+        clearInterval(timer);
+        startTimer();
+      }
+
+      let currentQuestionIndex = 0;
+      let score = 0;
+      let quizQuestions = [];
+
+      // Function to shuffle answers so the correct answer isn’t always in the same position
+      function shuffleAnswers(answers) {
+        for (let i = answers.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [answers[i], answers[j]] = [answers[j], answers[i]];
+        }
+        return answers;
+      }
+
+      const questions = {
+        easy: [
+          {
+            question: 'What is the plural form of "child"?',
+            answers: shuffleAnswers([
+              "Childs",
+              "Childrens",
+              "Child's",
+              "Children",
+            ]),
+            correct: "Children",
+          },
+          {
+            question: 'What is the opposite of "hot"?',
+            answers: shuffleAnswers(["Heat", "Boil", "Warm", "Cold"]),
+            correct: "Cold",
+          },
+          {
+            question: "Which word is a noun?",
+            answers: shuffleAnswers([
+              "Quickly",
+              "Beautiful",
+              "Happiness",
+              "Dog",
+            ]),
+            correct: "Dog",
+          },
+          {
+            question: 'What is the correct past tense of "run"?',
+            answers: shuffleAnswers(["Runned", "Runs", "Running", "Ran"]),
+            correct: "Ran",
+          },
+          {
+            question: "Choose the correct spelling:",
+            answers: shuffleAnswers(["Becaus", "Beecuz", "Becoz", "Because"]),
+            correct: "Because",
+          },
+          {
+            question: "Which is a pronoun?",
+            answers: shuffleAnswers(["House", "She", "Walk", "Blue"]),
+            correct: "She",
+          },
+          {
+            question: 'What is the correct article for "apple"?',
+            answers: shuffleAnswers(["A", "An", "The", "Of"]),
+            correct: "An",
+          },
+          {
+            question: 'What is the opposite of "happy"?',
+            answers: shuffleAnswers(["Smiling", "Excited", "Joyful", "Sad"]),
+            correct: "Sad",
+          },
+          {
+            question: "Which is a verb?",
+            answers: shuffleAnswers(["Car", "Jump", "Red", "Slow"]),
+            correct: "Jump",
+          },
+          {
+            question: "Which word is spelled correctly?",
+            answers: shuffleAnswers([
+              "Occurence",
+              "Ocurrence",
+              "Occurrence",
+              "Ocurrencee",
+            ]),
+            correct: "Occurrence",
+          },
+          {
+            question: "Which of the following is a color?",
+            answers: shuffleAnswers(["Eat", "Jump", "Blue", "Love"]),
+            correct: "Blue",
+          },
+          {
+            question: "Which is a sentence?",
+            answers: shuffleAnswers([
+              "Running fast",
+              "The dog runs quickly",
+              "Beautiful car",
+              "Green grass",
+            ]),
+            correct: "The dog runs quickly",
+          },
+          {
+            question: 'What is the plural form of "man"?',
+            answers: shuffleAnswers(["Mans", "Men", "Mankind", "Mens"]),
+            correct: "Men",
+          },
+          {
+            question: "Which word is an adjective?",
+            answers: shuffleAnswers(["Quickly", "Red", "Jump", "Play"]),
+            correct: "Red",
+          },
+          {
+            question: "Which is the correct preposition?",
+            answers: shuffleAnswers([
+              "Jump the table",
+              "Jump at the table",
+              "Jump on the table",
+              "Jump over the table",
+            ]),
+            correct: "Jump on the table",
+          },
+          {
+            question: 'What is the opposite of "small"?',
+            answers: shuffleAnswers(["Tiny", "Short", "Big", "Little"]),
+            correct: "Big",
+          },
+          {
+            question: "Which word is a verb?",
+            answers: shuffleAnswers(["Dog", "Walk", "Pretty", "Table"]),
+            correct: "Walk",
+          },
+          {
+            question: 'What is the past tense of "eat"?',
+            answers: shuffleAnswers(["Eated", "Eats", "Eating", "Ate"]),
+            correct: "Ate",
+          },
+          {
+            question: 'What is the opposite of "wet"?',
+            answers: shuffleAnswers(["Moist", "Drip", "Dry", "Damp"]),
+            correct: "Dry",
+          },
+          {
+            question: "Which is the correct spelling?",
+            answers: shuffleAnswers([
+              "Recieve",
+              "Recive",
+              "Receive",
+              "Receeve",
+            ]),
+            correct: "Receive",
+          },
+          {
+            question: 'Which is a synonym for "fast"?',
+            answers: shuffleAnswers(["Slow", "Quick", "Steady", "Long"]),
+            correct: "Quick",
+          },
+          {
+            question: "What is the correct verb tense?",
+            answers: shuffleAnswers([
+              "She will running",
+              "She running",
+              "She runs",
+              "She will run",
+            ]),
+            correct: "She will run",
+          },
+          {
+            question: "Which of these words is an adjective?",
+            answers: shuffleAnswers(["Dog", "Jump", "Beautiful", "Love"]),
+            correct: "Beautiful",
+          },
+          {
+            question: "Which word is an adverb?",
+            answers: shuffleAnswers(["Run", "Quickly", "Dog", "Blue"]),
+            correct: "Quickly",
+          },
+          {
+            question: 'Which word is a synonym for "happy"?',
+            answers: shuffleAnswers(["Joyful", "Sad", "Angry", "Upset"]),
+            correct: "Joyful",
+          },
+          {
+            question: 'Which is the opposite of "strong"?',
+            answers: shuffleAnswers(["Weak", "Powerful", "Tough", "Hard"]),
+            correct: "Weak",
+          },
+          {
+            question: 'What is the past tense of "play"?',
+            answers: shuffleAnswers(["Plays", "Playing", "Play", "Played"]),
+            correct: "Played",
+          },
+          {
+            question: "Which of the following is a pronoun?",
+            answers: shuffleAnswers(["Blue", "He", "Run", "Quickly"]),
+            correct: "He",
+          },
+          {
+            question: "Which word is a noun?",
+            answers: shuffleAnswers(["Dance", "Friend", "Sing", "Loudly"]),
+            correct: "Friend",
+          },
+          {
+            question: 'Which is the opposite of "early"?',
+            answers: shuffleAnswers(["Late", "Fast", "Quick", "Slow"]),
+            correct: "Late",
+          },
+          {
+            question: "Which is a correct sentence?",
+            answers: shuffleAnswers([
+              "He can to run fast",
+              "He can run fast",
+              "He can runs fast",
+              "He can run fastly",
+            ]),
+            correct: "He can run fast",
+          },
+          {
+            question: 'What is the plural of "mouse"?',
+            answers: shuffleAnswers(["Mices", "Mouses", "Mice's", "Mice"]),
+            correct: "Mice",
+          },
+          {
+            question: 'What is the antonym of "tall"?',
+            answers: shuffleAnswers(["Short", "Small", "Big", "Fat"]),
+            correct: "Short",
+          },
+          {
+            question: "Which sentence is a question?",
+            answers: shuffleAnswers([
+              "I like ice cream.",
+              "He is my friend.",
+              "Do you like pizza?",
+              "She is happy.",
+            ]),
+            correct: "Do you like pizza?",
+          },
+          {
+            question: "Which word is an adverb?",
+            answers: shuffleAnswers(["Run", "Quickly", "Dog", "Blue"]),
+            correct: "Quickly",
+          },
+          {
+            question: "Which word is a conjunction?",
+            answers: shuffleAnswers(["Quickly", "Blue", "And", "Sing"]),
+            correct: "And",
+          },
+          {
+            question: 'Which is the correct past tense of "go"?',
+            answers: shuffleAnswers(["Gone", "Went", "Goed", "Going"]),
+            correct: "Went",
+          },
+          {
+            question: 'Which sentence uses "their" correctly?',
+            answers: shuffleAnswers([
+              "Their going to the park.",
+              "Their house is big.",
+              "They like their.",
+              "They are their friends.",
+            ]),
+            correct: "Their house is big",
+          },
+          {
+            question: "Which is the correct form of the verb?",
+            answers: shuffleAnswers([
+              "He are playing",
+              "He is playing",
+              "He plays",
+              "He playing",
+            ]),
+            correct: "He is playing",
+          },
+          {
+            question: "Which sentence is correct?",
+            answers: shuffleAnswers([
+              "She don't like coffee.",
+              "She doesn't likes coffee.",
+              "She doesn't like coffee.",
+              "she doens't like coffee.",
+            ]),
+            correct: "She doesn't like coffee",
+          },
+        ],
+        normal: [
+          {
+            question: 'What does the idiom "spill the beans" mean?',
+            answers: shuffleAnswers([
+              "Cook beans",
+              "Clean beans",
+              "Hide a secret",
+              "Reveal a secret",
+            ]),
+            correct: "Reveal a secret",
+          },
+          {
+            question: "Which sentence is grammatically correct?",
+            answers: shuffleAnswers([
+              "He don't like ice cream.",
+              "She doesn't likes coffee.",
+              "They doesn't have a car.",
+              "I don't understand.",
+            ]),
+            correct: "I don't understand",
+          },
+          {
+            question: 'What is the antonym of "generous"?',
+            answers: shuffleAnswers(["Wealthy", "Careful", "Rude", "Selfish"]),
+            correct: "Selfish",
+          },
+          {
+            question: "Which is an example of a simile?",
+            answers: shuffleAnswers([
+              "He is a lion.",
+              "She was lightning fast.",
+              "As brave as a soldier.",
+              "Time flies.",
+            ]),
+            correct: "As brave as a soldier",
+          },
+          {
+            question: 'Which sentence uses "it\'s" correctly?',
+            answers: shuffleAnswers([
+              "It's raining outside.",
+              "Its raining outside.",
+              "Its an apple.",
+              "The car is its.",
+            ]),
+            correct: "It's raining outside",
+          },
+          {
+            question: 'What does "benevolent" mean?',
+            answers: shuffleAnswers(["Mean", "Kind", "Angry", "Sad"]),
+            correct: "Kind",
+          },
+          {
+            question: 'What does the phrase "a penny for your thoughts" mean?',
+            answers: shuffleAnswers([
+              "Share your money",
+              "Tell me what you are thinking",
+              "Save your ideas",
+              "Share your ideas",
+            ]),
+            correct: "Tell me what you are thinking",
+          },
+          {
+            question: "Which is an example of personification?",
+            answers: shuffleAnswers([
+              "The flowers danced in the wind.",
+              "The bird sings loudly.",
+              "The dog runs fast.",
+              "The flowers danced in the wind.",
+            ]),
+            correct: "The flowers danced in the wind.",
+          },
+          {
+            question: 'What is the antonym of "ascend"?',
+            answers: shuffleAnswers(["Descend", "Climb", "Rise", "Up"]),
+            correct: "Descend",
+          },
+          {
+            question:
+              'What is the correct word for the missing part in this sentence: "I can’t _____ the book"?',
+            answers: shuffleAnswers(["Reads", "Reading", "Read", "Reader"]),
+            correct: "Read",
+          },
+          {
+            question: "Which sentence contains a metaphor?",
+            answers: shuffleAnswers([
+              "The sky was filled with clouds.",
+              "He has a heart of stone.",
+              "She is as quiet as a mouse.",
+              "He has a heart of stone.",
+            ]),
+            correct: "He has a heart of stone.",
+          },
+          {
+            question: 'Which is the correct definition of "fickle"?',
+            answers: shuffleAnswers([
+              "Steady",
+              "Loyal",
+              "Unpredictable",
+              "Calm",
+            ]),
+            correct: "Unpredictable",
+          },
+          {
+            question: 'What is the past tense of "begin"?',
+            answers: shuffleAnswers(["Begun", "Begans", "Begin", "Began"]),
+            correct: "Began",
+          },
+          {
+            question: "Which word is an example of an onomatopoeia?",
+            answers: shuffleAnswers([
+              "Running",
+              "Buzzing",
+              "Beautiful",
+              "Happiness",
+            ]),
+            correct: "Buzzing",
+          },
+          {
+            question: "Which of the following is an oxymoron?",
+            answers: shuffleAnswers([
+              "Jumbo shrimp",
+              "Loud whisper",
+              "Walking dead",
+              "Same difference",
+            ]),
+            correct: "Jumbo shrimp",
+          },
+          {
+            question: 'Which sentence uses "their" correctly?',
+            answers: shuffleAnswers([
+              "Their house is beautiful.",
+              "They are going their.",
+              "They like their car.",
+              "Their coming to the party.",
+            ]),
+            correct: "Their house is beautiful.",
+          },
+          {
+            question: 'What is the past tense of "write"?',
+            answers: shuffleAnswers(["Written", "Writing", "Write", "Wrote"]),
+            correct: "Wrote",
+          },
+          {
+            question: 'What does "elaborate" mean?',
+            answers: shuffleAnswers([
+              "Simple",
+              "To explain in more detail",
+              "Unclear",
+              "To ignore",
+            ]),
+            correct: "To explain in more detail",
+          },
+          {
+            question: 'Which word means the same as "joyful"?',
+            answers: shuffleAnswers(["Happy", "Tired", "Sad", "Angry"]),
+            correct: "Happy",
+          },
+          {
+            question: 'What does the idiom "break the ice" mean?',
+            answers: shuffleAnswers([
+              "To destroy a wall",
+              "To start a conversation",
+              "To break something",
+              "To melt ice",
+            ]),
+            correct: "To start a conversation",
+          },
+          {
+            question: "Which sentence is in the passive voice?",
+            answers: shuffleAnswers([
+              "The dog ate the food.",
+              "The food was eaten by the dog.",
+              "She cleaned the room.",
+              "They watch the movie.",
+            ]),
+            correct: "The food was eaten by the dog.",
+          },
+          {
+            question: 'What is the antonym of "expand"?',
+            answers: shuffleAnswers([
+              "Grow",
+              "Increase",
+              "Contract",
+              "Strengthen",
+            ]),
+            correct: "Contract",
+          },
+          {
+            question: 'Which of the following words is a synonym for "lazy"?',
+            answers: shuffleAnswers([
+              "Energetic",
+              "Idle",
+              "Hardworking",
+              "Fast",
+            ]),
+            correct: "Idle",
+          },
+          {
+            question: 'Which is a synonym for "enormous"?',
+            answers: shuffleAnswers(["Small", "Huge", "Tall", "Light"]),
+            correct: "Huge",
+          },
+          {
+            question: 'What is the past tense of "speak"?',
+            answers: shuffleAnswers(["Speaks", "Spoke", "Speak", "Speaking"]),
+            correct: "Spoke",
+          },
+          {
+            question: "Which sentence is correct?",
+            answers: shuffleAnswers([
+              "She don't want to go.",
+              "She don't wants to go.",
+              "She doesn't want to go.",
+              "She doesn't wants to go.",
+            ]),
+            correct: "She doesn't want to go.",
+          },
+          {
+            question: "Which word is an adjective?",
+            answers: shuffleAnswers(["Funny", "Run", "Jump", "Loudly"]),
+            correct: "Funny",
+          },
+          {
+            question: 'What does "ambitious" mean?',
+            answers: shuffleAnswers([
+              "Lazy",
+              "Having big goals",
+              "Sleepy",
+              "Scared",
+            ]),
+            correct: "Having big goals",
+          },
+          {
+            question: 'What is the antonym of "rare"?',
+            answers: shuffleAnswers([
+              "Uncommon",
+              "Common",
+              "Special",
+              "Unusual",
+            ]),
+            correct: "Common",
+          },
+          {
+            question: "Which sentence contains a hyperbole?",
+            answers: shuffleAnswers([
+              "The moon was bright.",
+              "The ocean was cold.",
+              "He is stronger than a thousand men.",
+              "He is stronger than a thousand men.",
+            ]),
+            correct: "He is stronger than a thousand men.",
+          },
+        ],
+        hard: [
+          {
+            question:
+              "Which of these is an example of a compound-complex sentence?",
+            answers: shuffleAnswers([
+              "The cat slept.",
+              "I will go to the park if it stops raining, but I’ll go shopping if it doesn’t.",
+              "I will go to the park if it stops raining, but I’ll go shopping if it doesn’t.",
+              "She went home.",
+            ]),
+            correct:
+              "I will go to the park if it stops raining, but I’ll go shopping if it doesn’t.",
+          },
+          {
+            question: 'What does the term "chiaroscuro" refer to?',
+            answers: shuffleAnswers([
+              "A type of painting",
+              "The use of light and shadow",
+              "A kind of music",
+              "A method of writing",
+            ]),
+            correct: "The use of light and shadow",
+          },
+          {
+            question: "Which of these sentences contains a conditional clause?",
+            answers: shuffleAnswers([
+              "If I were you, I would study.",
+              "I will study later.",
+              "I studied yesterday.",
+              "If I were you, I would study.",
+            ]),
+            correct: "If I were you, I would study.",
+          },
+          {
+            question: "What is an oxymoron?",
+            answers: shuffleAnswers([
+              "A contradictory idea expressed clearly",
+              "A word with two meanings",
+              "A phrase that combines contradictory terms",
+              "A symbol used in literature",
+            ]),
+            correct: "A phrase that combines contradictory terms",
+          },
+          {
+            question: 'Which word is a synonym for "ephemeral"?',
+            answers: shuffleAnswers([
+              "Eternal",
+              "Temporary",
+              "Lasting",
+              "Deep",
+            ]),
+            correct: "Temporary",
+          },
+          {
+            question: 'What is the meaning of "esoteric"?',
+            answers: shuffleAnswers([
+              "Common",
+              "Intended for a small group",
+              "Public",
+              "Outdated",
+            ]),
+            correct: "Intended for a small group",
+          },
+          {
+            question:
+              'Which of these sentences uses an incorrect form of "who"?',
+            answers: shuffleAnswers([
+              "The person who helped me is here.",
+              "He’s the one who I saw yesterday.",
+              "The person whom helped me is here.",
+              "Do you know who is calling?",
+            ]),
+            correct: "The person whom helped me is here.",
+          },
+          {
+            question: 'Which is the definition of "antithesis"?',
+            answers: shuffleAnswers([
+              "The central idea of a work",
+              "A contrast between two opposing ideas",
+              "A repetitive sound",
+              "A moral lesson",
+            ]),
+            correct: "A contrast between two opposing ideas",
+          },
+          {
+            question: "Which sentence demonstrates parallel structure?",
+            answers: shuffleAnswers([
+              "I enjoy playing tennis, to swim, and hiking.",
+              "I enjoy playing tennis, swimming, and to hike.",
+              "I enjoy playing tennis, swimming, and hiking.",
+              "I enjoy tennis, swimming, and to hike.",
+            ]),
+            correct: "I enjoy playing tennis, swimming, and hiking.",
+          },
+          {
+            question: 'What is the meaning of "juxtapose"?',
+            answers: shuffleAnswers([
+              "To compare two things",
+              "To separate two things",
+              "To place two things side by side for contrast",
+              "To describe something in detail",
+            ]),
+            correct: "To place two things side by side for contrast",
+          },
+          {
+            question: "What is the purpose of a semicolon?",
+            answers: shuffleAnswers([
+              "To separate clauses in a sentence",
+              "To show possession",
+              "To connect two closely related independent clauses",
+              "To end a sentence",
+            ]),
+            correct: "To connect two closely related independent clauses",
+          },
+          {
+            question: 'Which is the correct use of "whom"?',
+            answers: shuffleAnswers([
+              "The whom person I saw",
+              "The person whom saw I",
+              "The person I saw whom",
+              "The person whom I saw",
+            ]),
+            correct: "The person whom I saw",
+          },
+          {
+            question: 'What is the meaning of "ambivalent"?',
+            answers: shuffleAnswers([
+              "Having mixed feelings",
+              "Confused",
+              "Sure",
+              "Excited",
+            ]),
+            correct: "Having mixed feelings",
+          },
+          {
+            question: "Which of the following is a type of allusion?",
+            answers: shuffleAnswers([
+              "Direct quote from the Bible",
+              "A reference to Shakespeare",
+              "A metaphor",
+              "A detailed description",
+            ]),
+            correct: "A reference to Shakespeare",
+          },
+          {
+            question: 'What does "flabbergasted" mean?',
+            answers: shuffleAnswers([
+              "Excited",
+              "Shocked or amazed",
+              "Bored",
+              "Nervous",
+            ]),
+            correct: "Shocked or amazed",
+          },
+          {
+            question: "Which of these is a complex sentence?",
+            answers: shuffleAnswers([
+              "Although it was raining, we went hiking.",
+              "He likes to read books.",
+              "I ran to the store.",
+              "She loves pizza.",
+            ]),
+            correct: "Although it was raining, we went hiking.",
+          },
+          {
+            question: 'What is the meaning of "cliché"?',
+            answers: shuffleAnswers([
+              "A creative idea",
+              "An overused expression",
+              "A new concept",
+              "A unique metaphor",
+            ]),
+            correct: "An overused expression",
+          },
+          {
+            question: "What is an example of metonymy?",
+            answers: shuffleAnswers([
+              "The winds were howling.",
+              "The White House issued a statement.",
+              "The trees waved in the wind.",
+              "He was as fast as lightning.",
+            ]),
+            correct: "The White House issued a statement",
+          },
+          {
+            question: 'Which of these words is a synonym for "acquiesce"?',
+            answers: shuffleAnswers(["Resist", "Disagree", "Comply", "Argue"]),
+            correct: "Comply",
+          },
+          {
+            question: 'What is the meaning of "agnostic"?',
+            answers: shuffleAnswers([
+              "Uncertain or noncommittal about the existence of God",
+              "Someone who believes in one God",
+              "A person who is very religious",
+              "Someone who denies the existence of any deity",
+            ]),
+            correct: "Uncertain or noncommittal about the existence of God",
+          },
+        ],
+      };
+
+      function openDifficultySelection() {
+        document.getElementById("difficultySelection").style.display = "block";
+        document.querySelector(".quiz-container").style.display = "none";
+      }
+      function startQuiz(difficulty) {
+        selectedDifficulty = difficulty; // Track the current difficulty
+        quizQuestions = questions[difficulty]
+          .sort(() => 0.5 - Math.random())
+          .slice(0, Math.min(10, questions[difficulty].length));
+        document.getElementById("timer").style.display = "block";
+        document.getElementById("difficultySelection").style.display = "none";
+        document.getElementById("quizArea").style.display = "block";
+        document.getElementById("quizTitle").textContent = `Science Quiz - ${
+          difficulty.charAt(0).toUpperCase() + difficulty.slice(1)
+        } Level`;
+        showQuestion();
+      }
+
+      function showQuestion() {
+        const question = quizQuestions[currentQuestionIndex];
+        document.getElementById("questionDisplay").textContent = `Question ${
+          currentQuestionIndex + 1
+        } of ${quizQuestions.length}: ${question.question}`;
+        const answerButtons = document.getElementById("answerButtons");
+        answerButtons.innerHTML = ""; // Clear previous answers
+        resetTimer(); // Reset the timer for each new question
+
+        question.answers.forEach((answer) => {
+          const button = document.createElement("button");
+          button.textContent = answer;
+          button.classList.add("answer-button");
+          button.onclick = () => selectAnswer(button, answer);
+          answerButtons.appendChild(button);
+        });
+      }
+
+      function selectAnswer(button, answer) {
+        const question = quizQuestions[currentQuestionIndex];
+
+        // highlight to the selected button
+        const allButtons = document.querySelectorAll(".answer-button");
+        allButtons.forEach((btn) => btn.classList.remove("selected-answer")); // Remove highlight from others
+        button.classList.add("selected-answer"); // Highlight clicked button
+
+        // para di ma doble yung score kahit ilang beses pa i click
+        if (!button.dataset.clicked && answer === question.correct) {
+          score++;
+          button.dataset.clicked = true; // Mark the button as clicked
+        }
+
+        document.getElementById("nextButton").style.display = "inline"; // Show "Next" button
+      }
+
+      function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < quizQuestions.length) {
+          showQuestion();
+          document.getElementById("nextButton").style.display = "none";
+        } else {
+          endQuiz();
+        }
+      }
+
+      function endQuiz() {
+        clearInterval(timer);
+        document.getElementById("timer").style.display = "none";
+        document.getElementById("quizArea").style.display = "none";
+        document.getElementById("scoreArea").style.display = "block";
+        document.getElementById(
+          "scoreArea"
+        ).textContent = `Quiz completed! Your score: ${score}/${quizQuestions.length}`;
+        document.getElementById("endOptions").style.display = "block"; // Show end options
+      }
+
+      function retakeQuiz() {
+        // Reset quiz state
+        currentQuestionIndex = 0;
+        score = 0;
+        document.getElementById("nextButton").style.display = "none";
+        document.getElementById("timer").style.display = "block";
+        document.getElementById("scoreArea").style.display = "none";
+        document.getElementById("endOptions").style.display = "none";
+        document.getElementById("quizArea").style.display = "block";
+
+        // Reset question numbering and show the first question
+        showQuestion();
+        resetTimer();
+      }
+
+      function changeDifficulty() {
+        currentQuestionIndex = 0;
+        score = 0;
+        document.getElementById("timer").style.display = "none";
+        document.getElementById("scoreArea").style.display = "none";
+        document.getElementById("endOptions").style.display = "none";
+        document.getElementById("quizArea").style.display = "none";
+        openDifficultySelection();
+      }
+
+      function returnToMenu() {
+        window.location.assign("../main.html");
+      }
+
+      const snowContent = ["&#128218", "&#9999", "&#128214"];
+      const random = (num) => {
+        return Math.floor(Math.random() * num);
+      };
+
+      const getRandomStyles = () => {
+        const top = random(100);
+        const left = random(100);
+        const dur = random(10) + 8;
+        const size = random(25) + 25;
+        return ` 
+        top: -${top}%; 
+        left: ${left}%; 
+        font-size: ${size}px; 
+        animation-duration: ${dur}s; `;
+      };
+
+      const createSnow = (num) => {
+        const snowContainer = document.getElementById("snow-container"); // Reference the snow-container
+        for (let i = 0; i < num; i++) {
+          let snow = document.createElement("div");
+          snow.className = "snow";
+          snow.style.cssText = getRandomStyles();
+          snow.innerHTML = snowContent[random(3)]; // Randomly select snowflakes
+          snowContainer.appendChild(snow);
+        }
+      };
+
+      window.addEventListener("load", () => {
+        createSnow(25); // Create 30 snowflakes
+      });
+    </script>
+  </body>
+</html>

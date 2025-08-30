@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/quiz/quiz.css" />
+    <link rel="stylesheet" href="../css/main/header.css" />
+    <link rel="stylesheet" href="../css/button.css" />
+    <link rel="stylesheet" href="../css/quiz/icons.css" />
+  </head>
+  <body>
+    <img id="book" class="icon bacth1" src="../background-image/book.png" />
+    <img id="globe" class="icon bacth1" src="../background-image/globe.png" />
+    <img id="pencil" class="icon bacth1" src="../background-image/pencil.png" />
+    <img id="ruler" class="icon bacth1" src="../background-image/ruler.png" />
+    <img id="hat" class="icon bacth1" src="../background-image/hat.png" />
+
+    <img id="sci" class="icon batch2" src="../background-image/scissors.png" />
+    <img id="star" class="icon batch2" src="../background-image/star.png" />
+    <img id="mag" class="icon batch2" src="../background-image/mag.png" />
+    <img id="bag" class="icon batch2" src="../background-image/bag.png" />
+
+    <img id="sci" class="icon batch3" src="../background-image/ruler.png" />
+    <img id="star" class="icon batch3" src="../background-image/globe.png" />
+    <img id="mag" class="icon batch3" src="../background-image/star.png" />
+    <img id="bag" class="icon batch3" src="../background-image/hat.png" />
+
+    <!--POPUP-->
+    <div class="popup-container">
+      <!--PopUp-->
+      <div class="popup-text-container">
+        <p class="popup-text">Exit this Page?</p>
+      </div>
+
+      <div class="below">
+        <div class="button-container-delete">
+          <button id="popdel" class="delete-button">Exit</button>
+        </div>
+
+        <div class="button-container-cancel">
+          <button id="popcan" class="cancel-button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!--HEADER-->
+    <div id="Ldiv" class="button-container-plus">
+      <button id="LbutZZ" class="plus-button">Exit</button>
+    </div>
+
+    <div class="wholeTimeContainer">
+      <img class="clock" src="../image/clock.png" />
+      <p class="wholeTime">00:00</p>
+    </div>
+
+    <!--Body-->
+
+    <div class="bodys">
+      <!--Quiz container-->
+
+      <!--Prompt After pressing start button in main html-->
+      <div class="addTimer-container">
+        <p class="add-timer-title">Quiz Title</p>
+
+        <div class="addTimer-bot">
+          <div class="add-timer-p">
+            <p class="ti">Add Timer</p>
+          </div>
+
+          <div class="checkbox-container">
+            <div id="pQd" class="time-type-container">
+              <p id="pQ" class="whichPart button-container-create">
+                <button class="create-button">Per Question</button>
+              </p>
+              <p id="wQ" class="whichPart button-container-create">
+                <button class="create-button wBut">Whole Quiz</button>
+              </p>
+            </div>
+
+            <!--FOR WHOLE QUIZ TIMER-->
+
+            <!-- For Whole Quiz Timer -->
+            <div class="below types whole cC">
+              <p id="noneW" class="tChoiceW">None</p>
+              <p id="15W" class="tChoiceW">1 minute</p>
+              <p id="30W" class="tChoiceW">5 minutes</p>
+              <p id="customsW" class="tChoiceW">Custom</p>
+
+              <input
+                value="1"
+                class="rad"
+                name="timeW"
+                type="radio"
+                id="nonesW"
+                checked
+              />
+              <label for="nonesW"><div class="tick"></div></label>
+
+              <input
+                value="2"
+                class="rad"
+                name="timeW"
+                type="radio"
+                id="15sW"
+              />
+              <label for="15sW"><div class="tick"></div></label>
+
+              <input
+                value="3"
+                class="rad"
+                name="timeW"
+                type="radio"
+                id="30sW"
+              />
+              <label for="30sW"><div class="tick"></div></label>
+
+              <div class="custom-true-wrap">
+                <img id="arUpW" class="arrow" src="../image/up.png" />
+                <img id="arDownW" class="arrow" src="../image/down.png" />
+                <div class="custom-wrap">
+                  <input
+                    value="1"
+                    class="rad"
+                    name="qW"
+                    type="number"
+                    id="customW"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- For Per Question Timer -->
+            <div class="below types per cC">
+              <p id="none" class="tChoice">None</p>
+              <p id="15" class="tChoice">15 seconds</p>
+              <p id="30" class="tChoice">30 seconds</p>
+              <p id="customs" class="tChoice">Custom</p>
+
+              <input
+                value="1"
+                class="rad"
+                name="time"
+                type="radio"
+                id="nones"
+                checked
+              />
+              <label for="nones"><div class="tick"></div></label>
+
+              <input value="2" class="rad" name="time" type="radio" id="15s" />
+              <label for="15s"><div class="tick"></div></label>
+
+              <input value="3" class="rad" name="time" type="radio" id="30s" />
+              <label for="30s"><div class="tick"></div></label>
+
+              <div class="custom-true-wrap">
+                <img id="arUp" class="arrow" src="../image/up.png" />
+                <img id="arDown" class="arrow" src="../image/down.png" />
+                <div class="custom-wrap">
+                  <input
+                    value="1"
+                    class="rad"
+                    name="q"
+                    type="number"
+                    id="custom"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="time-button-container button-container-start">
+              <button id="start-quiz" class="start-button">Start Quiz!</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--COUNTDOWN-->
+      <div class="countdown">
+        <p id="countP"></p>
+      </div>
+
+      <div class="quiz-content">
+        <!-- MAIN CONTENT-->
+        <div class="top-part">
+          <p id="quiz-title">Quiz Title</p>
+          <p id="questionNum">Question #</p>
+          <!--Timer-->
+          <div id="timer">
+            <div id="timer-left"><p id="timeCount"></p></div>
+          </div>
+        </div>
+        <div class="question-container">
+          <p id="question" class="questions">
+            Which of the following dynasties was responsible for the most famous
+            and well-preserved
+          </p>
+        </div>
+
+        <!--Input Answer-->
+        <div class="input-answer-container">
+          <p class="ansT">Answer:</p>
+          <input id="input-answer" placeholder="Enter Answer" autofocus />
+          <div id="next-container" class="button-container-next">
+            <button onclick="next()" id="next" class="next-button">
+              Next >>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--Score result-->
+    <div class="scoreDiv">
+      <p class="title">Omsim</p>
+      <div class="score-below-container">
+        <p class="resP">Quiz Result!</p>
+
+        <div class="score-circle">
+          <div class="your-score-circle"></div>
+          <p class="score-value">0%</p>
+        </div>
+        <p class="yScoreP">Your Score is 0 out of 10</p>
+      </div>
+      <div class="buttons-divs">
+        <div id="viewAnsDiv" class="button-container-plus">
+          <button id="viewAns" class="plus-button">View Answers</button>
+        </div>
+
+        <div id="retryDiv" class="button-container-cancel">
+          <button id="retry" onclick="reloadPage()" class="cancel-button">
+            Retry
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!--View Answers-->
+    <div class="viewAns-container"></div>
+
+    <script src="../js/clickQuiz.js"></script>
+    <script src="../js/quiz.js"></script>
+  </body>
+</html>
